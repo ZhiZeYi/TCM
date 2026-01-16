@@ -1,0 +1,42 @@
+# Build outputs
+out/
+dist/
+
+# Dependencies
+node_modules/
+
+# Test outputs
+.vscode-test/
+coverage/
+
+# Package files
+*.vsix
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Backup files
+*.backup
+*.bak
+
+# IDE specific (already in .vscode)
+.idea/
+
+# Temporary files
+tmp/
+temp/ 

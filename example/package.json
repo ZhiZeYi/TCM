@@ -1,0 +1,15 @@
+{
+  "name": "tcm-example-project",
+  "version": "1.0.0",
+  "description": "Terminal Context Manager 功能演示项目",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "env:check": "node scripts/check-env.js",
+    "env:demo": "node scripts/demo-env.js",
+    "mode:demo": "node scripts/mode-demo.js"
+  },
+  "keywords": ["tcm", "example", "environment-variables"],
+  "license": "MIT"
+}

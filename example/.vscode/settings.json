@@ -1,0 +1,8 @@
+{
+  "files.associations": {
+    ".env.*": "dotenv"
+  },
+  "terminal.integrated.env.windows": {},
+  "terminal.integrated.env.linux": {},
+  "terminal.integrated.env.osx": {}
+}

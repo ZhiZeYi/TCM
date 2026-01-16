@@ -1,0 +1,50 @@
+# 开发相关
+.vscode/**
+.vscode-test/**
+.vscode-test.*
+out/**
+node_modules/**
+src/**
+test/**
+coverage/**
+
+# 配置文件
+.gitignore
+.yarnrc
+esbuild.js
+**/tsconfig.json
+**/eslint.config.mjs
+vsc-extension-quickstart.md
+
+# 源码文件
+**/*.map
+**/*.ts
+
+# GitHub 相关
+.github/**
+.git/**
+
+# 文档和示例
+docs/**
+example/**
+template-repo-example/**
+
+# 临时文件
+*.log
+.env
+.env.*
+*.backup
+*.bak
+
+# 打包文件
+*.vsix
+
+# Markdown 文件（只保留 README 和 CHANGELOG）
+*.md
+!README.md
+!CHANGELOG.md
+!LICENSE
+
+# 不需要的 Markdown
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md

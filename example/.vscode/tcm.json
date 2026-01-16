@@ -1,0 +1,458 @@
+{
+  "version": "1.0.0",
+  "profiles": [
+    {
+      "id": "example-nodejs-dev",
+      "name": "Node.js 开发环境",
+      "description": "Node.js 本地开发配置，包含调试和性能优化选项",
+      "scope": "workspace",
+      "icon": "package",
+      "variables": [
+        {
+          "key": "NODE_ENV",
+          "value": "development",
+          "type": "literal",
+          "mode": "override",
+          "isActive": true
+        },
+        {
+          "key": "DEBUG",
+          "value": "app:*",
+          "type": "literal",
+          "mode": "override",
+          "isActive": true
+        },
+        {
+          "key": "NODE_OPTIONS",
+          "value": "--max-old-space-size=4096 --inspect",
+          "type": "literal",
+          "mode": "override",
+          "isActive": true
+        },
+        {
+          "key": "LOG_LEVEL",
+          "value": "debug",
+          "type": "literal",
+          "mode": "override",
+          "isActive": true
+        }
+      ],
+      "autoRun": {
+        "command": "echo '🚀 Node.js Development Environment Ready!'"
+      },
+      "timestamp": 1768576686924,
+      "color": "terminal.ansiRed"
+    },
+    {
+      "id": "example-nodejs-prod",
+      "name": "Node.js 生产环境",
+      "description": "模拟生产环境配置，用于本地测试",
+      "scope": "workspace",
+      "icon": "server",
+      "color": "terminal.ansiBlue",
+      "variables": [
+        {
+          "key": "NODE_ENV",
+          "value": "production",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "LOG_LEVEL",
+          "value": "warn",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "NODE_OPTIONS",
+          "value": "--max-old-space-size=8192",
+          "type": "literal",
+          "isActive": true
+        }
+      ],
+      "timestamp": 1704384000000
+    },
+    {
+      "id": "example-api-testing",
+      "name": "API 测试环境",
+      "description": "配置 API 端点和认证信息，用于接口测试",
+      "scope": "workspace",
+      "icon": "globe",
+      "color": "terminal.ansiYellow",
+      "variables": [
+        {
+          "key": "API_BASE_URL",
+          "value": "http://localhost:3000/api/v1",
+          "type": "literal",
+          "isActive": true,
+          "description": "API 基础地址"
+        },
+        {
+          "key": "API_TIMEOUT",
+          "value": "30000",
+          "type": "literal",
+          "isActive": true,
+          "description": "请求超时时间(毫秒)"
+        },
+        {
+          "key": "API_KEY",
+          "value": "my-api-key-secret",
+          "type": "secretRef",
+          "isActive": true,
+          "description": "API 密钥 (引用安全存储)"
+        }
+      ],
+      "timestamp": 1704384000000
+    },
+    {
+      "id": "example-database",
+      "name": "数据库连接",
+      "description": "本地数据库连接配置",
+      "scope": "workspace",
+      "icon": "database",
+      "color": "terminal.ansiMagenta",
+      "variables": [
+        {
+          "key": "DB_HOST",
+          "value": "localhost",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DB_PORT",
+          "value": "5432",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DB_NAME",
+          "value": "myapp_dev",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DB_USER",
+          "value": "postgres",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DB_PASSWORD",
+          "value": "db-password-secret",
+          "type": "secretRef",
+          "isActive": true,
+          "description": "数据库密码 (引用安全存储)"
+        },
+        {
+          "key": "DATABASE_URL",
+          "value": "postgresql://postgres:password@localhost:5432/myapp_dev",
+          "type": "literal",
+          "isActive": false,
+          "description": "完整连接字符串 (已禁用，使用分离配置)"
+        }
+      ],
+      "timestamp": 1704384000000
+    },
+    {
+      "id": "example-python-venv",
+      "name": "Python 虚拟环境",
+      "description": "Python 开发环境配置",
+      "scope": "workspace",
+      "icon": "terminal-bash",
+      "color": "terminal.ansiCyan",
+      "variables": [
+        {
+          "key": "PYTHONPATH",
+          "value": "${workspaceFolder}/src",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "VIRTUAL_ENV",
+          "value": "${workspaceFolder}/.venv",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "PYTHONDONTWRITEBYTECODE",
+          "value": "1",
+          "type": "literal",
+          "isActive": true,
+          "description": "禁止生成 .pyc 文件"
+        },
+        {
+          "key": "PYTHONUNBUFFERED",
+          "value": "1",
+          "type": "literal",
+          "isActive": true,
+          "description": "禁用输出缓冲"
+        }
+      ],
+      "autoRun": {
+        "command": "source .venv/bin/activate && echo '🐍 Python venv activated!'",
+        "windows": ".venv\\Scripts\\Activate.ps1; Write-Host '🐍 Python venv activated!' -ForegroundColor Cyan"
+      },
+      "timestamp": 1704384000000
+    },
+    {
+      "id": "profile_1767548709291_ylc1be",
+      "name": ".development",
+      "description": "Imported from .env.development",
+      "scope": "workspace",
+      "variables": [
+        {
+          "key": "APP_NAME",
+          "value": "MyAwesomeApp",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "APP_ENV",
+          "value": "development",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "APP_DEBUG",
+          "value": "true",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "APP_URL",
+          "value": "http://localhost:3000",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "LOG_LEVEL",
+          "value": "debug",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "LOG_FORMAT",
+          "value": "pretty",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DB_CONNECTION",
+          "value": "postgresql",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DB_HOST",
+          "value": "localhost",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DB_PORT",
+          "value": "5432",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DB_DATABASE",
+          "value": "myapp_dev",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DB_USERNAME",
+          "value": "postgres",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DB_PASSWORD",
+          "value": "your_password_here",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "REDIS_HOST",
+          "value": "localhost",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "REDIS_PORT",
+          "value": "6379",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "REDIS_PASSWORD",
+          "value": "",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "MAIL_DRIVER",
+          "value": "smtp",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "MAIL_HOST",
+          "value": "smtp.mailtrap.io",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "MAIL_PORT",
+          "value": "2525",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "MAIL_USERNAME",
+          "value": "",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "MAIL_PASSWORD",
+          "value": "",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "JWT_SECRET",
+          "value": "your-super-secret-jwt-key",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "JWT_EXPIRATION",
+          "value": "86400",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "STORAGE_DRIVER",
+          "value": "local",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "STORAGE_PATH",
+          "value": "./storage",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "DEBUG_MODE",
+          "value": "true",
+          "type": "literal",
+          "isActive": true
+        },
+        {
+          "key": "HOT_RELOAD",
+          "value": "true",
+          "type": "literal",
+          "isActive": true
+        }
+      ],
+      "timestamp": 1767548709291
+    },
+    {
+      "id": "profile_1767550519103_gdkb9",
+      "name": "AI Development",
+      "description": "API keys for AI services",
+      "scope": "workspace",
+      "variables": [
+        {
+          "key": "OPENAI_API_KEY",
+          "value": "",
+          "type": "secretRef",
+          "isActive": true,
+          "description": "OpenAI API key"
+        },
+        {
+          "key": "ANTHROPIC_API_KEY",
+          "value": "",
+          "type": "secretRef",
+          "isActive": true,
+          "description": "Anthropic API key"
+        },
+        {
+          "key": "GEMINI_API_KEY",
+          "value": "",
+          "type": "secretRef",
+          "isActive": true,
+          "description": "Google Gemini API key"
+        },
+        {
+          "key": "AZURE_OPENAI_ENDPOINT",
+          "value": "",
+          "type": "literal",
+          "isActive": true,
+          "description": "Azure OpenAI endpoint"
+        },
+        {
+          "key": "AZURE_OPENAI_API_KEY",
+          "value": "",
+          "type": "secretRef",
+          "isActive": true,
+          "description": "Azure OpenAI API key"
+        }
+      ],
+      "timestamp": 1767550519103
+    },
+    {
+      "id": "profile_1767551122715_wg1v29",
+      "name": "Database Connection",
+      "description": "Database connection configuration",
+      "scope": "workspace",
+      "variables": [
+        {
+          "key": "DATABASE_URL",
+          "value": "",
+          "type": "secretRef",
+          "isActive": true,
+          "description": "Database connection string"
+        },
+        {
+          "key": "DB_HOST",
+          "value": "localhost",
+          "type": "literal",
+          "isActive": true,
+          "description": "Database host"
+        },
+        {
+          "key": "DB_PORT",
+          "value": "5432",
+          "type": "literal",
+          "isActive": true,
+          "description": "Database port"
+        },
+        {
+          "key": "DB_NAME",
+          "value": "",
+          "type": "literal",
+          "isActive": true,
+          "description": "Database name"
+        },
+        {
+          "key": "DB_USER",
+          "value": "",
+          "type": "literal",
+          "isActive": true,
+          "description": "Database username"
+        },
+        {
+          "key": "DB_PASSWORD",
+          "value": "",
+          "type": "secretRef",
+          "isActive": true,
+          "description": "Database password"
+        }
+      ],
+      "timestamp": 1767551122715
+    }
+  ]
+}

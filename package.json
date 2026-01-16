@@ -1,0 +1,438 @@
+{
+  "name": "terminal-context-manager",
+  "displayName": "Terminal Context Manager",
+  "description": "Manage terminal environment variables, secrets, and SSH connections securely",
+  "version": "0.9.0",
+  "publisher": "ZhiZeYi",
+  "author": {
+    "name": "ZhiZeYi",
+    "email": "ZhiZeYi@outlook.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZhiZeYi/TCM.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZhiZeYi/TCM/issues"
+  },
+  "homepage": "https://github.com/ZhiZeYi/TCM#readme",
+  "keywords": [
+    "terminal",
+    "environment",
+    "variables",
+    "secrets",
+    "env",
+    "configuration",
+    "profile",
+    "context",
+    "ssh",
+    "remote",
+    "connection"
+  ],
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Snippets"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Terminal Context Manager",
+      "properties": {
+        "tcm.templateSources": {
+          "type": "array",
+          "default": [],
+          "description": "Custom template sources for profile templates",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Display name for this source"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "github",
+                  "gitee",
+                  "custom"
+                ],
+                "description": "Source type"
+              },
+              "url": {
+                "type": "string",
+                "description": "URL to the templates JSON file"
+              },
+              "enabled": {
+                "type": "boolean",
+                "default": true,
+                "description": "Whether this source is enabled"
+              }
+            },
+            "required": [
+              "name",
+              "url"
+            ]
+          }
+        },
+        "tcm.envDictionarySources": {
+          "type": "array",
+          "default": [],
+          "description": "Custom sources for environment variable dictionary",
+          "items": {
+            "type": "string",
+            "description": "URL to the env dictionary JSON file"
+          }
+        },
+        "tcm.preferGitee": {
+          "type": "boolean",
+          "default": false,
+          "description": "Prefer Gitee mirror over GitHub (recommended for China users)"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "terminal-env-vars",
+          "title": "Terminal Context Manager",
+          "icon": "$(symbol-variable)"
+        }
+      ]
+    },
+    "views": {
+      "terminal-env-vars": [
+        {
+          "id": "secretsView",
+          "name": "Secrets",
+          "icon": "$(lock)"
+        },
+        {
+          "id": "profilesView",
+          "name": "Profiles",
+          "icon": "$(layers)"
+        },
+        {
+          "id": "sshView",
+          "name": "SSH Connections",
+          "icon": "$(remote)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "tcm.addSecret",
+        "title": "TCM: Add Secret",
+        "icon": "$(add)"
+      },
+      {
+        "command": "tcm.copyProfileCommands",
+        "title": "TCM: Copy Profile Commands",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "tcm.editSecret",
+        "title": "TCM: Edit Secret",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "tcm.deleteSecret",
+        "title": "TCM: Delete Secret",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "tcm.refreshSecrets",
+        "title": "TCM: Refresh Secrets",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "tcm.addProfile",
+        "title": "TCM: Add Profile",
+        "icon": "$(add)"
+      },
+      {
+        "command": "tcm.editProfile",
+        "title": "TCM: Edit Profile",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "tcm.deleteProfile",
+        "title": "TCM: Delete Profile",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "tcm.duplicateProfile",
+        "title": "TCM: Duplicate Profile",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "tcm.applyProfile",
+        "title": "TCM: Apply Profile",
+        "icon": "$(play)"
+      },
+      {
+        "command": "tcm.launchProfile",
+        "title": "TCM: Launch Terminal with Profile",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "tcm.refreshProfiles",
+        "title": "TCM: Refresh Profiles",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "tcm.exportProfileJson",
+        "title": "TCM: Export Profile as JSON",
+        "icon": "$(export)"
+      },
+      {
+        "command": "tcm.exportProfileEnv",
+        "title": "TCM: Export Profile as .env",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "tcm.importProfileJson",
+        "title": "TCM: Import Profile from JSON",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "tcm.createFromTemplate",
+        "title": "TCM: Create from Template",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "tcm.viewSystemEnv",
+        "title": "TCM: View System Environment",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "tcm.ssh.add",
+        "title": "TCM: Add SSH Connection",
+        "icon": "$(add)"
+      },
+      {
+        "command": "tcm.ssh.edit",
+        "title": "TCM: Edit SSH Connection",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "tcm.ssh.delete",
+        "title": "TCM: Delete SSH Connection",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "tcm.ssh.connect",
+        "title": "TCM: Connect SSH",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "tcm.ssh.toggle",
+        "title": "TCM: Toggle SSH Connection",
+        "icon": "$(circle-slash)"
+      },
+      {
+        "command": "tcm.ssh.duplicate",
+        "title": "TCM: Duplicate SSH Connection",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "tcm.ssh.copyDetails",
+        "title": "TCM: Copy SSH Details",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "tcm.ssh.search",
+        "title": "TCM: Search SSH Connections",
+        "icon": "$(search)"
+      },
+      {
+        "command": "tcm.ssh.showRecent",
+        "title": "TCM: Show Recent SSH Connections",
+        "icon": "$(history)"
+      },
+      {
+        "command": "tcm.ssh.export",
+        "title": "TCM: Export SSH Connections",
+        "icon": "$(export)"
+      },
+      {
+        "command": "tcm.ssh.refresh",
+        "title": "TCM: Refresh SSH Connections",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "tcm.addSecret",
+          "when": "view == secretsView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tcm.refreshSecrets",
+          "when": "view == secretsView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "tcm.addProfile",
+          "when": "view == profilesView",
+          "group": "navigation@0"
+        },
+        {
+          "command": "tcm.createFromTemplate",
+          "when": "view == profilesView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tcm.importProfileJson",
+          "when": "view == profilesView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "tcm.refreshProfiles",
+          "when": "view == profilesView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "tcm.ssh.add",
+          "when": "view == sshView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tcm.ssh.search",
+          "when": "view == sshView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "tcm.ssh.showRecent",
+          "when": "view == sshView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "tcm.ssh.refresh",
+          "when": "view == sshView",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "tcm.editSecret",
+          "when": "view == secretsView && viewItem == secret",
+          "group": "inline@1"
+        },
+        {
+          "command": "tcm.deleteSecret",
+          "when": "view == secretsView && viewItem == secret",
+          "group": "inline@2"
+        },
+        {
+          "command": "tcm.launchProfile",
+          "when": "view == profilesView && (viewItem == globalProfile || viewItem == workspaceProfile)",
+          "group": "inline@0"
+        },
+        {
+          "command": "tcm.applyProfile",
+          "when": "view == profilesView && (viewItem == globalProfile || viewItem == workspaceProfile)",
+          "group": "inline@1"
+        },
+        {
+          "command": "tcm.copyProfileCommands",
+          "when": "view == profilesView && (viewItem == globalProfile || viewItem == workspaceProfile)",
+          "group": "inline@4"
+        },
+        {
+          "command": "tcm.editProfile",
+          "when": "view == profilesView && (viewItem == globalProfile || viewItem == workspaceProfile)",
+          "group": "inline@2"
+        },
+        {
+          "command": "tcm.deleteProfile",
+          "when": "view == profilesView && (viewItem == globalProfile || viewItem == workspaceProfile)",
+          "group": "inline@3"
+        },
+        {
+          "command": "tcm.duplicateProfile",
+          "when": "view == profilesView && (viewItem == globalProfile || viewItem == workspaceProfile)",
+          "group": "context@1"
+        },
+        {
+          "command": "tcm.exportProfileJson",
+          "when": "view == profilesView && (viewItem == globalProfile || viewItem == workspaceProfile)",
+          "group": "context@2"
+        },
+        {
+          "command": "tcm.exportProfileEnv",
+          "when": "view == profilesView && (viewItem == globalProfile || viewItem == workspaceProfile)",
+          "group": "context@3"
+        },
+        {
+          "command": "tcm.ssh.connect",
+          "when": "view == sshView && (viewItem =~ /^sshConnection-/)",
+          "group": "inline@0"
+        },
+        {
+          "command": "tcm.ssh.edit",
+          "when": "view == sshView && (viewItem =~ /^sshConnection-/)",
+          "group": "inline@1"
+        },
+        {
+          "command": "tcm.ssh.delete",
+          "when": "view == sshView && (viewItem =~ /^sshConnection-/)",
+          "group": "inline@2"
+        },
+        {
+          "command": "tcm.ssh.duplicate",
+          "when": "view == sshView && (viewItem =~ /^sshConnection-/)",
+          "group": "context@1"
+        },
+        {
+          "command": "tcm.ssh.toggle",
+          "when": "view == sshView && (viewItem =~ /^sshConnection-/)",
+          "group": "context@2"
+        },
+        {
+          "command": "tcm.ssh.copyDetails",
+          "when": "view == sshView && (viewItem =~ /^sshConnection-/)",
+          "group": "context@3"
+        },
+        {
+          "command": "tcm.ssh.add",
+          "when": "view == sshView && (viewItem =~ /^sshGroup-/)",
+          "group": "inline@1"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.48.1",
+    "eslint": "^9.39.1",
+    "esbuild": "^0.27.1",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
